@@ -1,72 +1,1705 @@
 <!DOCTYPE html>
-<html lang="uz">
+<html lang="uz" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pedagogik kadrlarni tayyorlash</title>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <title>PRIMEZIYO — O'quv Markazlar Forumi | Executive Keynote</title>
+    <meta name="description" content="PrimeZiyo O'quv Markazi (G'uzor) — Bilim va tajriba ulashadi. TimeFast raqamli nazorat, 24/7 monitoring, 100% bilim kafolati va ItJobs.uz karyera ekotizimi.">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#070B14',
+                        cobalt: '#3B82F6',
+                        mint: '#10B981',
+                        amberGold: '#F59E0B',
+                    },
+                    animation: {
+                        'float-slow': 'floatSlow 7s ease-in-out infinite',
+                        'pulse-subtle': 'pulseSubtle 4s ease-in-out infinite',
+                        'beam': 'beamSlide 3s linear infinite',
+                    },
+                    keyframes: {
+                        floatSlow: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        pulseSubtle: {
+                            '0%, 100%': { opacity: '0.55' },
+                            '50%': { opacity: '0.9' },
+                        },
+                        beamSlide: {
+                            '0%': { transform: 'translateX(-100%)' },
+                            '100%': { transform: 'translateX(200%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --bg-primary: #070B14;
+            --bg-surface: rgba(14, 21, 38, 0.72);
+            --bg-surface-hover: rgba(20, 30, 54, 0.85);
+            --border-subtle: rgba(255, 255, 255, 0.09);
+            --border-strong: rgba(59, 130, 246, 0.35);
+            --text-primary: #F8FAFC;
+            --text-secondary: #94A3B8;
+            --grid-line: rgba(255, 255, 255, 0.03);
+            --spotlight-color: rgba(59, 130, 246, 0.14);
+        }
+
+        html:not(.dark) {
+            --bg-primary: #F4F7FB;
+            --bg-surface: rgba(255, 255, 255, 0.88);
+            --bg-surface-hover: rgba(255, 255, 255, 0.98);
+            --border-subtle: rgba(15, 23, 42, 0.09);
+            --border-strong: rgba(37, 99, 235, 0.3);
+            --text-primary: #0F172A;
+            --text-secondary: #475569;
+            --grid-line: rgba(15, 23, 42, 0.045);
+            --spotlight-color: rgba(37, 99, 235, 0.09);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+
+        /* Full-Viewport Scroll-Snap Keynote Deck */
+        .keynote-deck {
+            height: 100dvh;
+            width: 100vw;
+            overflow-y: auto;
+            overflow-x: hidden;
+            scroll-snap-type: y mandatory;
+            scroll-behavior: smooth;
+            scrollbar-width: none;
+        }
+
+        .keynote-deck::-webkit-scrollbar {
+            display: none;
+        }
+
+        .keynote-slide {
+            min-height: 100dvh;
+            width: 100%;
+            scroll-snap-align: start;
+            scroll-snap-stop: always;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 5.25rem 1.25rem 4.25rem 1.25rem;
+            overflow-x: hidden;
+        }
+
+        @media (min-width: 768px) {
+            .keynote-slide {
+                padding: 5rem 3.5rem 3.5rem 3.5rem;
+            }
+        }
+
+        /* Architectural Ambient Mesh & Grid */
+        .ambient-grid {
+            background-size: 48px 48px;
+            background-image:
+                linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+        }
+
+        /* Executive Glass Card with Mouse Spotlight */
+        .exec-card {
+            background: var(--bg-surface);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border-subtle);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+        }
+
+        .exec-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+                550px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                var(--spotlight-color),
+                transparent 40%
+            );
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .exec-card:hover::before {
+            opacity: 1;
+        }
+
+        .exec-card:hover {
+            border-color: var(--border-strong);
+            transform: translateY(-2px);
+        }
+
+        .exec-card > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Editorial Gradient Typography */
+        .gradient-title {
+            background: linear-gradient(135deg, #60A5FA 0%, #34D399 52%, #FBBF24 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        html:not(.dark) .gradient-title {
+            background: linear-gradient(135deg, #1D4ED8 0%, #059669 55%, #D97706 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Staggered Slide Entrance Motion */
+        .stagger {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .keynote-slide.is-visible .stagger {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .d-1 { transition-delay: 80ms; }
+        .d-2 { transition-delay: 160ms; }
+        .d-3 { transition-delay: 240ms; }
+        .d-4 { transition-delay: 320ms; }
+        .d-5 { transition-delay: 400ms; }
+        .d-6 { transition-delay: 480ms; }
+
+        /* Respect Reduced Motion */
+        @media (prefers-reduced-motion: reduce) {
+            .keynote-deck { scroll-behavior: auto; }
+            .stagger { opacity: 1 !important; transform: none !important; transition: none !important; }
+            .animate-float-slow, .animate-pulse-subtle, .animate-beam { animation: none !important; }
+        }
+
+        /* Live Camera Pulse Dot */
+        @keyframes liveRec {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.3; transform: scale(0.8); }
+        }
+        .live-rec {
+            animation: liveRec 1.6s infinite ease-in-out;
+        }
+
+        /* Custom Thin Scrollbar inside Phone Mockup */
+        .phone-scroll::-webkit-scrollbar {
+            width: 3px;
+        }
+        .phone-scroll::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.3);
+            border-radius: 9999px;
+        }
+    </style>
 </head>
-<body>
+<body class="antialiased selection:bg-cobalt selection:text-white">
 
-<svg class="slide" viewBox="0 0 1600 900" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-        <radialGradient id="bg" cx="50%" cy="45%" r="65%">
-            <stop offset="55%" stop-color="#ffffff"/>
-            <stop offset="100%" stop-color="#cfe0fa"/>
-        </radialGradient>
-        <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#0a62e8"/>
-            <stop offset="100%" stop-color="#0436b0"/>
-        </linearGradient>
-    </defs>
+    <!-- Top Progress Hairline -->
+    <div class="fixed top-0 left-0 right-0 h-[3px] z-50 bg-slate-800/30">
+        <div id="topProgress" class="h-full bg-gradient-to-r from-cobalt via-mint to-amberGold transition-all duration-500 ease-out" style="width: 14.28%;"></div>
+    </div>
 
-    <!-- Fon -->
-    <rect width="1600" height="900" fill="url(#bg)"/>
+    <!-- Ambient Background Layer -->
+    <div class="fixed inset-0 pointer-events-none z-0 ambient-grid overflow-hidden">
+        <div class="absolute -top-40 -left-32 w-[30rem] h-[30rem] rounded-full bg-cobalt/15 blur-[130px] animate-pulse-subtle"></div>
+        <div class="absolute top-1/3 -right-32 w-[28rem] h-[28rem] rounded-full bg-mint/12 blur-[130px] animate-pulse-subtle"></div>
+        <div class="absolute -bottom-40 left-1/3 w-[28rem] h-[28rem] rounded-full bg-amberGold/10 blur-[130px]"></div>
+    </div>
 
-    <!-- Yuqori chap va o'ng burchak -->
-    <path d="M0 0 H430 C220 70 70 230 0 500 Z" fill="url(#blue)"/>
-    <path d="M1330 0 H1600 V250 C1540 130 1450 50 1330 0 Z" fill="url(#blue)"/>
+    <!-- Top Floating Executive HUD Bar -->
+    <header class="fixed top-0 left-0 right-0 z-40 px-4 md:px-8 py-3 flex items-center justify-between pointer-events-none">
+        <!-- Brand Identity Pill -->
+        <button onclick="navigateToSlide(0)" class="pointer-events-auto exec-card px-3.5 py-2 rounded-2xl flex items-center gap-3 cursor-pointer text-left">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cobalt via-blue-600 to-mint flex items-center justify-center text-white font-display font-extrabold text-base shadow-lg shadow-cobalt/25">
+                PZ
+            </div>
+            <div>
+                <div class="font-display font-extrabold text-sm md:text-base tracking-tight leading-none">PRIMEZIYO</div>
+                <div class="font-mono text-[10px] uppercase tracking-widest text-mint mt-0.5">G'uzor · Ta'lim Ekotizimi</div>
+            </div>
+        </button>
 
-    <!-- Pastki chap to'lqin -->
-    <path d="M0 500 C110 740 420 860 850 900 H0 Z" fill="url(#blue)"/>
-    <path d="M0 500 C110 740 420 860 850 900" fill="none" stroke="#9fc2f7" stroke-width="12"/>
+        <!-- Center Current Slide Pill (Desktop) -->
+        <div class="hidden lg:flex items-center gap-2.5 exec-card px-4 py-2 rounded-full">
+            <span class="w-2 h-2 rounded-full bg-mint animate-ping"></span>
+            <span id="hudSlideTitle" class="font-mono text-xs font-medium text-slate-400 dark:text-slate-300">
+                01. PRIMEZIYO — Bilim va tajriba ulashadi
+            </span>
+        </div>
 
-    <!-- Pastki o'ng to'lqin -->
-    <path d="M820 900 C1150 840 1420 660 1600 370 V900 Z" fill="url(#blue)"/>
-    <!-- Oltin chiziq -->
-    <path d="M1000 865 C1250 760 1450 590 1600 370 V460 C1450 660 1260 800 1000 865 Z" fill="#d3b06a"/>
-    <path d="M820 900 C1150 840 1420 660 1600 370" fill="none" stroke="#ffffff" stroke-width="10"/>
+        <!-- Right Stage Controls -->
+        <div class="pointer-events-auto flex items-center gap-2">
+            <!-- Slide Counter -->
+            <div class="exec-card px-3.5 py-2 rounded-xl font-mono text-xs md:text-sm font-bold">
+                <span id="hudCurrentNum" class="text-cobalt">01</span>
+                <span class="opacity-40 mx-1">/</span>
+                <span>07</span>
+            </div>
 
-    <!-- Bitiruvchi qalpog'i -->
-    <g>
-        <path d="M735 105 V160 Q800 205 865 160 V105 L800 135 Z" fill="#0a47b5"/>
-        <path d="M670 92 L800 40 L930 92 L800 144 Z" fill="#073a9c"/>
-        <path d="M800 92 L895 112 V165" fill="none" stroke="#073a9c" stroke-width="7"/>
-        <path d="M887 160 H903 L911 190 H879 Z" fill="#073a9c"/>
-    </g>
+          
+            <!-- Daylight / Dark Projector Theme Toggle (T) -->
+            <button id="themeBtn" onclick="toggleProjectorTheme()" title="Proyektor yorug' / tungi rejimi (T)" class="exec-card p-2.5 rounded-xl hover:text-mint transition-colors cursor-pointer">
+                <i data-lucide="sun" id="iconSun" class="w-4 h-4 hidden text-amberGold"></i>
+                <i data-lucide="moon" id="iconMoon" class="w-4 h-4 text-cobalt"></i>
+            </button>
 
-    <!-- Sarlavha -->
-    <g class="title" text-anchor="middle">
-        <text x="800" y="340" textLength="760" lengthAdjust="spacingAndGlyphs">PEDAGOGIK</text>
-        <text x="800" y="488" textLength="770" lengthAdjust="spacingAndGlyphs">KADRLARNI</text>
-        <text x="800" y="636" textLength="860" lengthAdjust="spacingAndGlyphs">TAYYORLASH</text>
-    </g>
+            <!-- Fullscreen Button (F) -->
+            <button onclick="toggleFullScreen()" title="To'liq ekran (F)" class="exec-card p-2.5 rounded-xl hover:text-cobalt transition-colors cursor-pointer">
+                <i data-lucide="maximize-2" class="w-4 h-4"></i>
+            </button>
+        </div>
+    </header>
 
-    <!-- Ochiq kitob -->
-    <g stroke-linejoin="round">
-        <path d="M545 825 L600 700 Q710 680 800 730 Q890 680 1000 700 L1065 825 Q910 800 800 850 Q690 800 545 825 Z"
-              fill="#3f73c9"/>
-        <path d="M570 805 L615 685 Q720 660 800 720 V825 Q700 775 570 805 Z"
-              fill="#f4f8ff" stroke="#6f98da" stroke-width="4"/>
-        <path d="M1030 805 L985 685 Q880 660 800 720 V825 Q900 775 1030 805 Z"
-              fill="#ffffff" stroke="#6f98da" stroke-width="4"/>
-        <g fill="none" stroke="#a8c2ea" stroke-width="4">
-            <path d="M632 710 Q710 695 775 735 M620 740 Q705 722 775 763 M607 770 Q700 750 775 791"/>
-            <path d="M968 710 Q890 695 825 735 M980 740 Q895 722 825 763 M993 770 Q900 750 825 791"/>
-        </g>
-    </g>
-</svg>
+    <!-- Right-Side Vertical Navigation Rail -->
+    <nav aria-label="Slaydlar navigatsiyasi" class="fixed right-3 md:right-6 top-1/2 -translate-y-1/2 z-40 hidden sm:flex flex-col items-end gap-3">
+        <button onclick="navigateToSlide(0)" class="rail-dot group flex items-center gap-2.5 cursor-pointer" data-slide="0">
+            <span class="opacity-0 group-hover:opacity-100 transition-opacity font-mono text-[11px] exec-card px-2.5 py-1 rounded-lg">01. Kirish</span>
+            <span class="rail-indicator w-2.5 h-2.5 rounded-full bg-cobalt scale-125 transition-all"></span>
+        </button>
+        <button onclick="navigateToSlide(1)" class="rail-dot group flex items-center gap-2.5 cursor-pointer" data-slide="1">
+            <span class="opacity-0 group-hover:opacity-100 transition-opacity font-mono text-[11px] exec-card px-2.5 py-1 rounded-lg">02. Rag'bat & Nazorat</span>
+            <span class="rail-indicator w-2.5 h-2.5 rounded-full bg-slate-500/40 transition-all"></span>
+        </button>
+        <button onclick="navigateToSlide(2)" class="rail-dot group flex items-center gap-2.5 cursor-pointer" data-slide="2">
+            <span class="opacity-0 group-hover:opacity-100 transition-opacity font-mono text-[11px] exec-card px-2.5 py-1 rounded-lg">03. TimeFast & Bot</span>
+            <span class="rail-indicator w-2.5 h-2.5 rounded-full bg-slate-500/40 transition-all"></span>
+        </button>
+        <button onclick="navigateToSlide(3)" class="rail-dot group flex items-center gap-2.5 cursor-pointer" data-slide="3">
+            <span class="opacity-0 group-hover:opacity-100 transition-opacity font-mono text-[11px] exec-card px-2.5 py-1 rounded-lg">04. IT & 100% Kafolat</span>
+            <span class="rail-indicator w-2.5 h-2.5 rounded-full bg-slate-500/40 transition-all"></span>
+        </button>
+        <button onclick="navigateToSlide(4)" class="rail-dot group flex items-center gap-2.5 cursor-pointer" data-slide="4">
+            <span class="opacity-0 group-hover:opacity-100 transition-opacity font-mono text-[11px] exec-card px-2.5 py-1 rounded-lg">05. ItJobs.uz Karyera</span>
+            <span class="rail-indicator w-2.5 h-2.5 rounded-full bg-slate-500/40 transition-all"></span>
+        </button>
+        <button onclick="navigateToSlide(5)" class="rail-dot group flex items-center gap-2.5 cursor-pointer" data-slide="5">
+            <span class="opacity-0 group-hover:opacity-100 transition-opacity font-mono text-[11px] exec-card px-2.5 py-1 rounded-lg">06. Ekotizim Xaritasi</span>
+            <span class="rail-indicator w-2.5 h-2.5 rounded-full bg-slate-500/40 transition-all"></span>
+        </button>
+        <button onclick="navigateToSlide(6)" class="rail-dot group flex items-center gap-2.5 cursor-pointer" data-slide="6">
+            <span class="opacity-0 group-hover:opacity-100 transition-opacity font-mono text-[11px] exec-card px-2.5 py-1 rounded-lg">07. Forum Xulosasi</span>
+            <span class="rail-indicator w-2.5 h-2.5 rounded-full bg-slate-500/40 transition-all"></span>
+        </button>
+    </nav>
 
+    <!-- Bottom Quick Navigation Controls -->
+    <div class="fixed bottom-4 right-4 md:right-8 z-40 flex items-center gap-2">
+        <button id="btnPrev" onclick="prevSlide()" class="exec-card p-2.5 rounded-xl hover:text-cobalt disabled:opacity-30 transition-all cursor-pointer" title="Oldingi slayd (↑)">
+            <i data-lucide="chevron-up" class="w-5 h-5"></i>
+        </button>
+        <button id="btnNext" onclick="nextSlide()" class="exec-card p-2.5 rounded-xl hover:text-cobalt disabled:opacity-30 transition-all cursor-pointer" title="Keyingi slayd (↓)">
+            <i data-lucide="chevron-down" class="w-5 h-5"></i>
+        </button>
+    </div>
+
+    <!-- =====================================================================
+         MAIN KEYNOTE SLIDES DECK (7 EXECUTIVE SLIDES)
+    ====================================================================== -->
+    <main id="keynoteDeck" class="keynote-deck relative z-10">
+
+        <!-- =========================================================
+             SLIDE 1: HERO & BRAND POSITIONING
+        ========================================================== -->
+        <section id="slide-1" class="keynote-slide is-visible" data-title="01. PRIMEZIYO — Bilim va tajriba ulashadi">
+            <div class="max-w-6xl w-full mx-auto flex flex-col items-center text-center">
+                
+                <!-- Location & Forum Positioning Badge -->
+                <div class="stagger inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full exec-card border border-cobalt/30 mb-6">
+                    <span class="w-2 h-2 rounded-full bg-mint"></span>
+                    <span class="font-mono text-xs sm:text-sm font-medium">
+                        G'uzor tumani · <span class="text-cobalt font-semibold">Eng ilg'or va zamonaviylashgan ta'lim ekotizimi</span>
+                    </span>
+                </div>
+
+                <!-- Commanding Brand Headline -->
+                <h1 class="stagger d-1 font-display font-extrabold text-5xl sm:text-7xl md:text-8xl tracking-tight leading-[1.03] mb-4">
+                    PRIME<span class="gradient-title">ZIYO</span>
+                </h1>
+
+                <!-- Editorial Subheadline -->
+                <p class="stagger d-2 font-display font-bold text-xl sm:text-2xl md:text-3xl max-w-3xl mx-auto mb-4 leading-snug">
+                    Bilim va tajriba ulashadi — G'uzorning eng ilg'or zamonaviylashgan o'quv markazi.
+                </p>
+
+                <p class="stagger d-3 text-sm sm:text-base max-w-2xl mx-auto text-slate-400 dark:text-slate-400 text-slate-600 mb-8 leading-relaxed">
+                    O'quv markazlar forumi uchun taqdimot: tizimli rag'batlantirish, 24/7 video va akademik nazorat, <span class="text-cobalt font-semibold">TimeFast</span> raqamli boshqaruvi, 100% natija kafolati va <span class="text-mint font-semibold">ItJobs.uz</span> karyera ko'prigi.
+                </p>
+
+                <!-- Quick-Jump CTAs -->
+                <div class="stagger d-3 flex flex-wrap items-center justify-center gap-3.5 mb-10">
+                    <button onclick="navigateToSlide(1)" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-cobalt to-blue-600 hover:from-blue-500 hover:to-cobalt text-white font-display font-bold text-sm sm:text-base shadow-xl shadow-cobalt/25 flex items-center gap-2.5 transition-all cursor-pointer">
+                        <span>Taqdimotni boshlash</span>
+                        <i data-lucide="arrow-down-right" class="w-5 h-5"></i>
+                    </button>
+                    <button onclick="navigateToSlide(5)" class="exec-card px-6 py-3.5 rounded-2xl font-display font-bold text-sm sm:text-base hover:border-mint/50 flex items-center gap-2.5 transition-all cursor-pointer">
+                        <i data-lucide="network" class="w-5 h-5 text-mint"></i>
+                        <span>Ekotizimni ko'rish</span>
+                    </button>
+                </div>
+
+                <!-- 4 Tactile Ecosystem Pillars Bar (MedStart Structural Authority) -->
+                <div class="stagger d-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 w-full text-left">
+                    <!-- Pillar 1 -->
+                    <button onclick="navigateToSlide(1)" class="exec-card p-5 rounded-2xl cursor-pointer group text-left">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="w-10 h-10 rounded-xl bg-cobalt/15 text-cobalt flex items-center justify-center">
+                                <i data-lucide="cctv" class="w-5 h-5"></i>
+                            </div>
+                            <span class="font-mono text-[11px] font-semibold text-cobalt uppercase">01 · Sifat</span>
+                        </div>
+                        <div class="font-display font-extrabold text-lg mb-1 group-hover:text-cobalt transition-colors">
+                            O'quv bo'limi & 24/7 Nazorat
+                        </div>
+                        <p class="text-xs text-slate-400 dark:text-slate-400 text-slate-600">
+                            To'liq akademik va 24/7 xonalar video nazorati
+                        </p>
+                    </button>
+
+                    <!-- Pillar 2 -->
+                    <button onclick="navigateToSlide(2)" class="exec-card p-5 rounded-2xl cursor-pointer group text-left">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="w-10 h-10 rounded-xl bg-mint/15 text-mint flex items-center justify-center">
+                                <i data-lucide="smartphone" class="w-5 h-5"></i>
+                            </div>
+                            <span class="font-mono text-[11px] font-semibold text-mint uppercase">02 · Texnologiya</span>
+                        </div>
+                        <div class="font-display font-extrabold text-lg mb-1 group-hover:text-mint transition-colors">
+                            TimeFast ERP
+                        </div>
+                        <p class="text-xs text-slate-400 dark:text-slate-400 text-slate-600">
+                            Raqamli davomat & Ota-onalar Telegram boti
+                        </p>
+                    </button>
+
+                    <!-- Pillar 3 -->
+                    <button onclick="navigateToSlide(3)" class="exec-card p-5 rounded-2xl cursor-pointer group text-left">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="w-10 h-10 rounded-xl bg-amberGold/15 text-amberGold flex items-center justify-center">
+                                <i data-lucide="shield-check" class="w-5 h-5"></i>
+                            </div>
+                            <span class="font-mono text-[11px] font-semibold text-amberGold uppercase">03 · Kafolat</span>
+                        </div>
+                        <div class="font-display font-extrabold text-lg mb-1 group-hover:text-amberGold transition-colors">
+                            IT & Dasturlash
+                        </div>
+                        <p class="text-xs text-slate-400 dark:text-slate-400 text-slate-600">
+                            100% Pulni qaytarish kafolati bilan ta'lim
+                        </p>
+                    </button>
+
+                    <!-- Pillar 4 -->
+                    <button onclick="navigateToSlide(4)" class="exec-card p-5 rounded-2xl cursor-pointer group text-left">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="w-10 h-10 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center">
+                                <i data-lucide="briefcase" class="w-5 h-5"></i>
+                            </div>
+                            <span class="font-mono text-[11px] font-semibold text-indigo-400 uppercase">04 · Karyera</span>
+                        </div>
+                        <div class="font-display font-extrabold text-lg mb-1 group-hover:text-indigo-400 transition-colors">
+                            ItJobs.uz
+                        </div>
+                        <p class="text-xs text-slate-400 dark:text-slate-400 text-slate-600">
+                            Bitiruvchilarni ish bilan ta'minlash bo'limi
+                        </p>
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SLIDE 2: RAG'BATLANTIRISH VA O'QUV BO'LIMI NAZORATI
+        ========================================================== -->
+        <section id="slide-2" class="keynote-slide" data-title="02. Rag'batlantirish va O'quv Bo'limi Nazorati">
+            <div class="max-w-6xl w-full mx-auto">
+                
+                <!-- Header -->
+                <div class="mb-8">
+                    <div class="stagger inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cobalt/15 border border-cobalt/30 text-cobalt font-mono text-xs font-semibold uppercase tracking-wider mb-3">
+                        <i data-lucide="award" class="w-3.5 h-3.5"></i>
+                        Sifat Kafolati va Akademik Intizom
+                    </div>
+                    <h2 class="stagger d-1 font-display font-extrabold text-3xl sm:text-4xl md:text-5xl leading-tight">
+                        Rag'batlantirish va <span class="gradient-title">O'quv Bo'limi</span> Nazorati
+                    </h2>
+                </div>
+
+                <!-- 12-Col Bento Layout: Left = Motivation System, Right = 4 Academic & 24/7 Camera Control Cards -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                    
+                    <!-- Left 5 Cols: Rag'batlantirish Tizimi -->
+                    <div class="lg:col-span-5 stagger d-2">
+                        <div class="exec-card h-full p-6 sm:p-7 rounded-3xl border border-amberGold/30 flex flex-col justify-between bg-gradient-to-b from-amberGold/10 via-transparent to-transparent">
+                            <div>
+                                <div class="w-12 h-12 rounded-2xl bg-amberGold/15 border border-amberGold/30 text-amberGold flex items-center justify-center mb-5">
+                                    <i data-lucide="trophy" class="w-6 h-6"></i>
+                                </div>
+                                <span class="font-mono text-xs uppercase tracking-widest text-amberGold font-semibold block mb-1">Motivatsiya Mexanizmi</span>
+                                <h3 class="font-display font-extrabold text-2xl sm:text-3xl mb-4">
+                                    Rag'batlantirish Tizimi
+                                </h3>
+                                <p class="text-sm text-slate-400 dark:text-slate-300 text-slate-600 leading-relaxed mb-6">
+                                    PrimeZiyo'da o'quvchilarning bilimga bo'lgan ishtiyoqini oshirish va sog'lom raqobat muhitini shakllantirish uchun tizimli rag'batlantirish joriy etilgan:
+                                </p>
+
+                                <ul class="space-y-3.5 text-sm">
+                                    <li class="flex items-start gap-3">
+                                        <span class="w-6 h-6 rounded-lg bg-amberGold/20 text-amberGold flex items-center justify-center shrink-0 mt-0.5">
+                                            <i data-lucide="award" class="w-3.5 h-3.5"></i>
+                                        </span>
+                                        <span><strong>Oylik Eng Yaxshi O'quvchilar:</strong> Yuqori reyting to'plagan o'quvchilarga chegirma vaucherlari va maxsus mukofotlar.</span>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <span class="w-6 h-6 rounded-lg bg-amberGold/20 text-amberGold flex items-center justify-center shrink-0 mt-0.5">
+                                            <i data-lucide="code" class="w-3.5 h-3.5"></i>
+                                        </span>
+                                        <span><strong>Ichki Olimpiada va Hakatonlar:</strong> Bilim va amaliy ko'nikmalarni sinovdan o'tkazuvchi musobaqalar hamda pul mukofotlari.</span>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <span class="w-6 h-6 rounded-lg bg-amberGold/20 text-amberGold flex items-center justify-center shrink-0 mt-0.5">
+                                            <i data-lucide="heart-handshake" class="w-3.5 h-3.5"></i>
+                                        </span>
+                                        <span><strong>Ota-onalarga Tashakkurnomalar:</strong> Farzandi yutuqlarga erishgan ota-onalarni markaz tomonidan alohida e'rof etish.</span>
+                                    </li>
+                                </ul>
+
+                                <div class="mt-5 p-3.5 rounded-2xl bg-amberGold/10 border border-amberGold/25 text-xs sm:text-sm leading-relaxed">
+                                    <strong class="text-amberGold">Sog'lom akademik muhit:</strong> Har bir o'quvchi o'z mehnati munosib qadrlanishini his qiladi.
+                                </div>
+                            </div>
+
+                            <div class="mt-5 pt-4 border-t border-slate-700/30 flex items-center justify-between font-mono text-xs">
+                                <span class="text-amberGold font-semibold">● Doimiy motivatsiya</span>
+                                <span class="text-slate-400">PrimeZiyo Standarti</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right 7 Cols: Maxsus O'quv Bo'limi & 24/7 Kamera Nazorati (4 Bento Cards) -->
+                    <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        
+                        <!-- Control 1 -->
+                        <div class="stagger d-2 exec-card p-5 rounded-3xl flex flex-col justify-between group">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <div class="w-11 h-11 rounded-2xl bg-cobalt/15 text-cobalt flex items-center justify-center">
+                                        <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+                                    </div>
+                                    <span class="font-mono text-xs text-slate-400">01 / NAZORAT</span>
+                                </div>
+                                <h4 class="font-display font-bold text-lg mb-2">
+                                    O'quvchilarning Darsni O'zlashtirishi
+                                </h4>
+                                <p class="text-xs sm:text-sm text-slate-400 dark:text-slate-400 text-slate-600 leading-relaxed">
+                                    O'quv bo'limi har bir o'quvchining mavzularni o'zlashtirish darajasini muntazam monitoring va tahlil qilib boradi.
+                                </p>
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-slate-700/25 font-mono text-[11px] text-cobalt">
+                                ● Akademik natijadorlik nazorati
+                            </div>
+                        </div>
+
+                        <!-- Control 2 -->
+                        <div class="stagger d-3 exec-card p-5 rounded-3xl flex flex-col justify-between group">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <div class="w-11 h-11 rounded-2xl bg-mint/15 text-mint flex items-center justify-center">
+                                        <i data-lucide="user-check" class="w-5 h-5"></i>
+                                    </div>
+                                    <span class="font-mono text-xs text-slate-400">02 / NAZORAT</span>
+                                </div>
+                                <h4 class="font-display font-bold text-lg mb-2">
+                                    O'qituvchilarning Dars O'tish Sifati
+                                </h4>
+                                <p class="text-xs sm:text-sm text-slate-400 dark:text-slate-400 text-slate-600 leading-relaxed">
+                                    Pedagoglarning dars o'tish jarayoni, metodik yondashuvi va o'quvchilar bilan ishlash sifati doimiy nazoratda.
+                                </p>
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-slate-700/25 font-mono text-[11px] text-mint">
+                                ● Pedagogik mahorat standarti
+                            </div>
+                        </div>
+
+                        <!-- Control 3 -->
+                        <div class="stagger d-4 exec-card p-5 rounded-3xl flex flex-col justify-between group">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <div class="w-11 h-11 rounded-2xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center">
+                                        <i data-lucide="book-open-check" class="w-5 h-5"></i>
+                                    </div>
+                                    <span class="font-mono text-xs text-slate-400">03 / NAZORAT</span>
+                                </div>
+                                <h4 class="font-display font-bold text-lg mb-2">
+                                    O'quv Dasturlari (Syllabus) Bilan Ishlash
+                                </h4>
+                                <p class="text-xs sm:text-sm text-slate-400 dark:text-slate-400 text-slate-600 leading-relaxed">
+                                    O'quv bo'limi o'qituvchilarning zamonaviy o'quv dasturlari va tasdiqlangan dars rejalari asosida ishlashini ta'minlaydi.
+                                </p>
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-slate-700/25 font-mono text-[11px] text-indigo-400">
+                                ● Tizimli o'quv rejasi
+                            </div>
+                        </div>
+
+                        <!-- Control 4: 24/7 Camera Surveillance -->
+                        <div class="stagger d-5 exec-card p-5 rounded-3xl border border-rose-500/35 flex flex-col justify-between relative overflow-hidden">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <div class="w-11 h-11 rounded-2xl bg-rose-500/15 text-rose-400 flex items-center justify-center">
+                                        <i data-lucide="video" class="w-5 h-5"></i>
+                                    </div>
+                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-500/15 border border-rose-500/30 font-mono text-[10px] font-bold text-rose-400">
+                                        <span class="w-2 h-2 rounded-full bg-rose-500 live-rec"></span>
+                                        LIVE 24/7
+                                    </span>
+                                </div>
+                                <h4 class="font-display font-bold text-lg mb-2">
+                                    24/7 To'liq Kamera Nazorati
+                                </h4>
+                                <p class="text-xs sm:text-sm text-slate-400 dark:text-slate-400 text-slate-600 leading-relaxed">
+                                    Har bir o'quv xonasi va markaz hududi 24/7 rejimida kameralar orqali to'liq nazorat qilinadi — xavfsizlik va shaffoflik 100%.
+                                </p>
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-slate-700/25 font-mono text-[11px] text-rose-400">
+                                ● Barcha xonalar 24/7 kuzatuvda
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SLIDE 3: TIMEFAST EKOTIZIMI & JONLI OTA-ONALAR TELEGRAM BOTI
+        ========================================================== -->
+        <section id="slide-3" class="keynote-slide" data-title="03. TimeFast Ekotizimi & Ota-onalar Boti">
+            <div class="max-w-6xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                
+                <!-- Left 7 Cols: TimeFast Features & Stage Simulator Triggers -->
+                <div class="lg:col-span-7">
+                    <div class="stagger inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-mint/15 border border-mint/30 text-mint font-mono text-xs font-semibold uppercase tracking-wider mb-4">
+                        <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
+                        Raqamli Boshqaruv va Ota-ona Nazorati
+                    </div>
+
+                    <h2 class="stagger d-1 font-display font-extrabold text-3xl sm:text-4xl md:text-5xl leading-tight mb-4">
+                        <a href="https://timefast.uz/" target="_blank" rel="noopener" class="gradient-title hover:underline">TimeFast</a> Dasturi & Ota-onalar Boti
+                    </h2>
+
+                    <p class="stagger d-2 text-sm sm:text-base text-slate-400 dark:text-slate-300 text-slate-600 mb-6 leading-relaxed">
+                        O'quvchilar nazoratini yanada kuchaytirish uchun markaz <a href="https://timefast.uz/" target="_blank" rel="noopener" class="text-mint font-semibold underline decoration-mint/40">timefast.uz</a> dasturi orqali to'liq raqamli nazoratga olingan.
+                    </p>
+
+                    <!-- 3 Core TimeFast Capabilities -->
+                    <div class="stagger d-3 space-y-3 mb-6">
+                        <div class="exec-card p-4 rounded-2xl flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-mint/15 text-mint flex items-center justify-center shrink-0 mt-0.5">
+                                <i data-lucide="clock" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-display font-bold text-sm sm:text-base">O'quvchilarning To'liq Keldi-Ketdisi</h4>
+                                <p class="text-xs sm:text-sm text-slate-400 dark:text-slate-400 text-slate-600">O'quvchi qachon markazga keldi va qachon markazdan chiqdi — aniq vaqti bilan tizimda qayd etiladi.</p>
+                            </div>
+                        </div>
+
+                        <div class="exec-card p-4 rounded-2xl flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-cobalt/15 text-cobalt flex items-center justify-center shrink-0 mt-0.5">
+                                <i data-lucide="calendar-check-2" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-display font-bold text-sm sm:text-base">O'qituvchilarning Dars Rejalari va Davomat</h4>
+                                <p class="text-xs sm:text-sm text-slate-400 dark:text-slate-400 text-slate-600">Har bir guruh bo'yicha elektron davomat va o'qituvchilarning o'quv dars rejalari yagona bazada boshqariladi.</p>
+                            </div>
+                        </div>
+
+                        <div class="exec-card p-4 rounded-2xl flex items-start gap-3.5 border-mint/35">
+                            <div class="w-10 h-10 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center shrink-0 mt-0.5">
+                                <i data-lucide="send" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-display font-bold text-sm sm:text-base">Ota-onalar Telegram Boti (Real-Time)</h4>
+                                <p class="text-xs sm:text-sm text-slate-400 dark:text-slate-400 text-slate-600">O'quvchi markazga kirgani, darsga qatnashgani va chiqqani haqida ota-onaga darhol xabarnoma yetkaziladi.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Prominent Pill-Shaped Cyan-to-Indigo CTA Button -->
+                    <div class="stagger d-4 mb-5">
+                        <a href="https://timefast.uz/" target="_blank" rel="noopener" style="background: linear-gradient(90deg, #0ea5e9 0%, #6366f1 100%); box-shadow: 0 10px 28px -6px rgba(14, 165, 233, 0.45), 0 4px 16px -4px rgba(99, 102, 241, 0.4);" class="inline-flex items-center justify-center gap-3 px-7 py-3.5 rounded-full text-white font-display font-bold text-sm sm:text-base hover:brightness-110 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-300">
+                            <span>TimeFast.uz tizimini ko'rish</span>
+                            <i data-lucide="external-link" class="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.25]"></i>
+                        </a>
+                    </div>
+
+                    <!-- Interactive Stage Controls ("Jonli Sinab Ko'ring") -->
+                    <div class="stagger d-4 exec-card p-4 rounded-2xl border border-cobalt/35">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-mono text-xs font-bold uppercase tracking-wider text-cobalt flex items-center gap-1.5">
+                                <i data-lucide="play-circle" class="w-4 h-4"></i>
+                                Jonli Sinab Ko'ring (Sahnada namoyish uchun):
+                            </span>
+                            <a href="https://timefast.uz/" target="_blank" rel="noopener" class="font-mono text-xs text-mint hover:underline flex items-center gap-1">
+                                <span>timefast.uz</span>
+                                <i data-lucide="external-link" class="w-3 h-3"></i>
+                            </a>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                            <button onclick="triggerBotEvent('entry')" class="px-3 py-2.5 rounded-xl bg-mint/15 hover:bg-mint/25 border border-mint/35 text-mint font-semibold text-xs transition-all cursor-pointer flex items-center justify-center gap-1.5">
+                                <i data-lucide="log-in" class="w-3.5 h-3.5"></i>
+                                <span>O'quvchi markazga keldi</span>
+                            </button>
+                            <button onclick="triggerBotEvent('lesson')" class="px-3 py-2.5 rounded-xl bg-cobalt/15 hover:bg-cobalt/25 border border-cobalt/35 text-cobalt font-semibold text-xs transition-all cursor-pointer flex items-center justify-center gap-1.5">
+                                <i data-lucide="check-square" class="w-3.5 h-3.5"></i>
+                                <span>Darsga kirish & davomat</span>
+                            </button>
+                            <button onclick="triggerBotEvent('exit')" class="px-3 py-2.5 rounded-xl bg-amberGold/15 hover:bg-amberGold/25 border border-amberGold/35 text-amberGold font-semibold text-xs transition-all cursor-pointer flex items-center justify-center gap-1.5">
+                                <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                                <span>O'quvchi markazdan chiqdi</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right 5 Cols: Realistic iPhone / Telegram Mockup -->
+                <div class="lg:col-span-5 flex justify-center stagger d-3">
+                    <div class="w-full max-w-[340px] rounded-[2.75rem] p-3 bg-[#0D1322] border-[4px] border-slate-700/80 shadow-2xl shadow-cobalt/20 animate-float-slow">
+                        <!-- Dynamic Island / Speaker -->
+                        <div class="w-28 h-5 bg-black rounded-full mx-auto mb-2.5 flex items-center justify-between px-3">
+                            <span class="w-2 h-2 rounded-full bg-slate-800"></span>
+                            <span class="w-8 h-1 rounded-full bg-slate-800"></span>
+                        </div>
+
+                        <!-- Telegram Header -->
+                        <div class="bg-[#162033] rounded-t-2xl px-3.5 py-2.5 flex items-center justify-between border-b border-slate-700/60">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-9 h-9 rounded-full bg-gradient-to-br from-cobalt to-mint flex items-center justify-center text-white font-display font-extrabold text-xs">
+                                    PZ
+                                </div>
+                                <div>
+                                    <div class="flex items-center gap-1">
+                                        <span class="font-display font-bold text-white text-xs">PrimeZiyo Ota-ona Boti</span>
+                                        <i data-lucide="badge-check" class="w-3.5 h-3.5 text-sky-400"></i>
+                                    </div>
+                                    <span class="font-mono text-[10px] text-mint">TimeFast API · faol</span>
+                                </div>
+                            </div>
+                            <button onclick="resetBotChat()" title="Tozalash" class="text-slate-400 hover:text-white p-1 cursor-pointer">
+                                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+
+                        <!-- Live Telegram Messages Feed -->
+                        <div id="telegramFeed" class="phone-scroll bg-[#090E1A] p-3 h-[335px] overflow-y-auto space-y-2.5 rounded-b-2xl text-left">
+                            <!-- Default Initial Message -->
+                            <div class="bg-[#151F32] border border-slate-700/60 rounded-2xl rounded-tl-sm p-3 text-[11px] text-slate-200 shadow">
+                                <div class="flex items-center justify-between font-mono text-[10px] text-mint font-bold mb-1">
+                                    <span>🟢 MARKAZGA KELDI</span>
+                                    <span class="text-slate-400">13:57:12</span>
+                                </div>
+                                <p class="leading-relaxed">
+                                    Hurmatli ota-ona! Farzandingiz <strong class="text-white">Tursunov Jasurbek</strong> PrimeZiyo o'quv markaziga kirdi.
+                                </p>
+                                <div class="mt-1.5 pt-1.5 border-t border-slate-700/50 font-mono text-[10px] text-slate-400 flex justify-between">
+                                    <span>Yo'nalish: IT Dasturlash</span>
+                                    <span class="text-mint">✓ Tasdiqlandi</span>
+                                </div>
+                            </div>
+
+                            <div class="bg-[#151F32] border border-slate-700/60 rounded-2xl rounded-tl-sm p-3 text-[11px] text-slate-200 shadow">
+                                <div class="flex items-center justify-between font-mono text-[10px] text-cobalt font-bold mb-1">
+                                    <span>📘 DARS & DAVOMAT</span>
+                                    <span class="text-slate-400">14:02:05</span>
+                                </div>
+                                <p class="leading-relaxed">
+                                    Davomat: <strong class="text-mint">Keldi (Vaqtida)</strong><br>
+                                    Mavzu: <span class="text-sky-300">Full-Stack Web Arxitekturasi</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SLIDE 4: ZAMONAVIY IT VA DASTURLASH TA'LIMI (100% KAFOLAT)
+        ========================================================== -->
+        <section id="slide-4" class="keynote-slide" data-title="04. Zamonaviy IT va Dasturlash (100% Kafolat)">
+            <div class="max-w-6xl w-full mx-auto">
+                
+                <!-- Header -->
+                <div class="max-w-3xl mb-8">
+                    <div class="stagger inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amberGold/15 border border-amberGold/30 text-amberGold font-mono text-xs font-semibold uppercase tracking-wider mb-3">
+                        <i data-lucide="code-2" class="w-3.5 h-3.5"></i>
+                        IT va Dasturlash Akademiyasi
+                    </div>
+                    <h2 class="stagger d-1 font-display font-extrabold text-3xl sm:text-4xl md:text-5xl leading-tight mb-3">
+                        Zamonaviy IT Ta'lim va <span class="gradient-title">100% Bilim Kafolati</span>
+                    </h2>
+                    <p class="stagger d-2 text-sm sm:text-base text-slate-400 dark:text-slate-400 text-slate-600">
+                        PrimeZiyo'da dasturlash ta'limi eng yuqori texnik sharoitlar va o'quvchi natijasi uchun to'liq moliyaviy kafolat asosida tashkil etilgan.
+                    </p>
+                </div>
+
+                <!-- Grid: Left 7 Cols (Conditions) | Right 5 Cols (100% Money-Back Guarantee Seal) -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                    
+                    <!-- Left 7 Cols -->
+                    <div class="lg:col-span-7 flex flex-col gap-4 justify-between">
+                        <!-- Condition 1 -->
+                        <div class="stagger d-2 exec-card p-5 sm:p-6 rounded-3xl flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-cobalt/15 text-cobalt flex items-center justify-center shrink-0">
+                                <i data-lucide="award" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <div class="font-mono text-xs text-cobalt uppercase font-semibold mb-1">01 · Mentorlik</div>
+                                <h3 class="font-display font-bold text-lg sm:text-xl mb-1.5">Tajribali Ustozlar Tomonidan Dars Jarayoni</h3>
+                                <p class="text-xs sm:text-sm text-slate-400 dark:text-slate-400 text-slate-600 leading-relaxed">
+                                    Dasturlash darslari real loyihalarda tajribaga ega malakali ustozlar tomonidan amaliyotga yo'naltirilgan holda olib boriladi.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Condition 2 -->
+                        <div class="stagger d-3 exec-card p-5 sm:p-6 rounded-3xl flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-mint/15 text-mint flex items-center justify-center shrink-0">
+                                <i data-lucide="monitor-smartphone" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <div class="font-mono text-xs text-mint uppercase font-semibold mb-1">02 · Texnik Baza</div>
+                                <h3 class="font-display font-bold text-lg sm:text-xl mb-1.5">Zamonaviy Kompyuterlar va Internet Tarmog'i</h3>
+                                <p class="text-xs sm:text-sm text-slate-400 dark:text-slate-400 text-slate-600 leading-relaxed">
+                                    O'quvchilarimiz uchun barcha o'quv xonalari zamonaviy kompyuterlar va yuqori tezlikdagi uzluksiz internet tarmoqlari bilan to'liq jihozlangan.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Condition 3 -->
+                        <div class="stagger d-4 exec-card p-5 sm:p-6 rounded-3xl flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center shrink-0">
+                                <i data-lucide="layers" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <div class="font-mono text-xs text-indigo-400 uppercase font-semibold mb-1">03 · Amaliy Natija</div>
+                                <h3 class="font-display font-bold text-lg sm:text-xl mb-1.5">Belgilangan Bilim va Ko'nikmalar Standarti</h3>
+                                <p class="text-xs sm:text-sm text-slate-400 dark:text-slate-400 text-slate-600 leading-relaxed">
+                                    Har bir bosqich yakunida o'quvchining egallagan texnik ko'nikmalari aniq mezonlar asosida baholanadi.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right 5 Cols: Prestigious 100% Guarantee Certificate Card -->
+                    <div class="lg:col-span-5 stagger d-3">
+                        <div class="exec-card h-full rounded-3xl p-6 sm:p-8 border-2 border-amberGold/45 bg-gradient-to-br from-amberGold/15 via-transparent to-mint/10 flex flex-col justify-between relative overflow-hidden">
+                            
+                            <!-- Subtle Animated Light Beam -->
+                            <div class="absolute inset-0 bg-gradient-to-r from-transparent via-amberGold/10 to-transparent w-1/2 animate-beam pointer-events-none"></div>
+
+                            <div>
+                                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amberGold text-slate-950 font-mono font-extrabold text-xs uppercase tracking-wider mb-6">
+                                    <i data-lucide="shield-check" class="w-4 h-4"></i>
+                                    Rasmiy Kafolat Sertifikati
+                                </div>
+
+                                <div class="font-display font-extrabold text-6xl sm:text-7xl text-amberGold tracking-tight mb-2">
+                                    100%
+                                </div>
+
+                                <h3 class="font-display font-extrabold text-2xl sm:text-3xl mb-4 leading-snug">
+                                    Pullarni Qaytarish Kafolati!
+                                </h3>
+
+                                <p class="text-sm sm:text-base text-slate-300 dark:text-slate-200 text-slate-700 leading-relaxed mb-6">
+                                    Agar o'quvchilarimiz markaz tomonidan belgilangan bilim va ko'nikmalarni ololmasa, <strong class="text-amberGold">to'langan pullari 100% kafolat bilan qaytarib beriladi!</strong>
+                                </p>
+                            </div>
+
+                            <!-- Interactive Guarantee Step Selector -->
+                            <div class="space-y-2.5 pt-4 border-t border-amberGold/25">
+                                <div class="font-mono text-[11px] uppercase tracking-wider text-amberGold font-semibold">
+                                    Kafolat mexanizmi qanday ishlaydi:
+                                </div>
+                                <div class="grid grid-cols-3 gap-2 text-center font-mono text-xs">
+                                    <div class="p-2.5 rounded-xl bg-slate-900/60 border border-slate-700/60 text-slate-200">
+                                        <div class="text-mint font-bold">1. Dastur</div>
+                                        <div class="text-[10px] text-slate-400 mt-0.5">Aniq talablar</div>
+                                    </div>
+                                    <div class="p-2.5 rounded-xl bg-slate-900/60 border border-slate-700/60 text-slate-200">
+                                        <div class="text-cobalt font-bold">2. Nazorat</div>
+                                        <div class="text-[10px] text-slate-400 mt-0.5">O'quv bo'limi</div>
+                                    </div>
+                                    <div class="p-2.5 rounded-xl bg-slate-900/60 border border-amberGold/40 text-slate-200">
+                                        <div class="text-amberGold font-bold">3. Kafolat</div>
+                                        <div class="text-[10px] text-slate-400 mt-0.5">100% qaytarish</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SLIDE 5: ITJOBS.UZ — TA'LIMDAN KARYERAGACHA UZLUKSIZ KO'PRIK
+        ========================================================== -->
+        <section id="slide-5" class="keynote-slide" data-title="05. ItJobs.uz — Ta'limdan Karyeragacha">
+            <div class="max-w-6xl w-full mx-auto">
+                
+                <!-- Header -->
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+                    <div class="max-w-2xl">
+                        <div class="stagger inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-indigo-400 font-mono text-xs font-semibold uppercase tracking-wider mb-3">
+                            <i data-lucide="briefcase" class="w-3.5 h-3.5"></i>
+                            Maxsus ItJobs Bo'limi
+                        </div>
+                        <h2 class="stagger d-1 font-display font-extrabold text-3xl sm:text-4xl md:text-5xl leading-tight mb-3">
+                            <span class="gradient-title">ItJobs.uz</span> — Ta'limdan Karyeragacha Ko'prik
+                        </h2>
+                        <p class="stagger d-2 text-sm sm:text-base text-slate-400 dark:text-slate-300 text-slate-600 leading-relaxed">
+                            Bizda o'quvchilar shunchaki o'qib chiqib ketmaydi — kursni bitirgandan keyin ham ular bilan doimiy aloqada bo'lib, bilim darajasiga mos ish takliflari va vakansiyalarga yo'naltiramiz.
+                        </p>
+                    </div>
+
+                    <!-- Direct Link Badge to itjobs.uz -->
+                    <a href="https://itjobs.uz/" target="_blank" rel="noopener" class="stagger d-2 exec-card p-5 rounded-2xl border border-indigo-500/40 hover:border-indigo-400 flex items-center gap-4 shrink-0 group">
+                        <div class="w-12 h-12 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center">
+                            <i data-lucide="globe" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <div class="font-mono text-[11px] uppercase tracking-wider text-indigo-400">Rasmiy Sayt & Kanal</div>
+                            <div class="font-display font-extrabold text-2xl flex items-center gap-1.5 group-hover:text-indigo-400 transition-colors">
+                                <span>itjobs.uz</span>
+                                <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Interactive Career Pipeline Diagram -->
+                <div class="stagger d-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                    <!-- Step 1 -->
+                    <div class="exec-card p-5 rounded-3xl relative">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-10 h-10 rounded-xl bg-cobalt/15 text-cobalt flex items-center justify-center">
+                                <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                            </span>
+                            <span class="font-mono text-xs font-bold text-cobalt">BOSQICH 01</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg mb-2">PrimeZiyo Ta'lim</h3>
+                        <p class="text-xs sm:text-sm text-slate-400 dark:text-slate-400 text-slate-600 leading-relaxed">
+                            IT kurslarini zamonaviy sharoit va kuchli mentorlar nazoratida muvaffaqiyatli tamomlash.
+                        </p>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="exec-card p-5 rounded-3xl relative">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-10 h-10 rounded-xl bg-mint/15 text-mint flex items-center justify-center">
+                                <i data-lucide="folder-check" class="w-5 h-5"></i>
+                            </span>
+                            <span class="font-mono text-xs font-bold text-mint">BOSQICH 02</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg mb-2">Amaliy Loyihalar & Baholash</h3>
+                        <p class="text-xs sm:text-sm text-slate-400 dark:text-slate-400 text-slate-600 leading-relaxed">
+                            Bitiruvchining texnik bilim darajasi va amaliy ko'nikmalarini ekspertlar tomonidan baholash.
+                        </p>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="exec-card p-5 rounded-3xl relative border-indigo-500/35">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-10 h-10 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center">
+                                <i data-lucide="users-round" class="w-5 h-5"></i>
+                            </span>
+                            <span class="font-mono text-xs font-bold text-indigo-400">BOSQICH 03</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg mb-2">ItJobs.uz Bo'limi</h3>
+                        <p class="text-xs sm:text-sm text-slate-400 dark:text-slate-400 text-slate-600 leading-relaxed">
+                            Bitiruvchilar bilan maxsus ishlovchi ItJobs bo'limi bazasiga kiritish va <a href="https://itjobs.uz/" target="_blank" class="text-indigo-400 underline">itjobs.uz</a> orqali kuzatuv.
+                        </p>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="exec-card p-5 rounded-3xl relative border-amberGold/35">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="w-10 h-10 rounded-xl bg-amberGold/15 text-amberGold flex items-center justify-center">
+                                <i data-lucide="handshake" class="w-5 h-5"></i>
+                            </span>
+                            <span class="font-mono text-xs font-bold text-amberGold">BOSQICH 04</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg mb-2">Ish Taklifi & Vakansiyalar</h3>
+                        <p class="text-xs sm:text-sm text-slate-400 dark:text-slate-400 text-slate-600 leading-relaxed">
+                            Bilim darajasiga mos real ish takliflari va dolzarb vakansiyalarga doimiy yo'naltirib borish.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Bottom Highlight Banner -->
+                <div class="stagger d-4 exec-card p-5 sm:p-6 rounded-3xl border border-indigo-500/30 flex flex-col md:flex-row items-center justify-between gap-4">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center shrink-0">
+                            <i data-lucide="infinity" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <div class="font-display font-bold text-base sm:text-lg">
+                                Kursni bitirgandan keyin ham uzluksiz qo'llab-quvvatlash
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-400 dark:text-slate-400 text-slate-600">
+                                Maxsus <strong>itjobs.uz</strong> veb-sayti va rasmiy vakansiyalar kanali orqali har bir bitiruvchi o'z darajasiga mos ish topishiga ko'maklashiladi.
+                            </p>
+                        </div>
+                    </div>
+                    <a href="https://itjobs.uz/" target="_blank" rel="noopener" class="w-full md:w-auto text-center px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-display font-bold text-sm transition-colors shrink-0">
+                        ItJobs.uz saytini ochish →
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SLIDE 6: YAGONA RAQAMLI EKOTIZIM XARITASI
+        ========================================================== -->
+        <section id="slide-6" class="keynote-slide" data-title="06. Yagona Raqamli Ekotizim Xaritasi">
+            <div class="max-w-6xl w-full mx-auto">
+                
+                <!-- Header -->
+                <div class="text-center max-w-3xl mx-auto mb-8">
+                    <div class="stagger inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cobalt/15 border border-cobalt/30 text-cobalt font-mono text-xs font-semibold uppercase tracking-wider mb-3">
+                        <i data-lucide="network" class="w-3.5 h-3.5"></i>
+                        3 Platforma · Yagona Sinergiya
+                    </div>
+                    <h2 class="stagger d-1 font-display font-extrabold text-3xl sm:text-4xl md:text-5xl leading-tight mb-3">
+                        Yagona Raqamli <span class="gradient-title">Ekotizim Xaritasi</span>
+                    </h2>
+                    <p class="stagger d-2 text-sm sm:text-base text-slate-400 dark:text-slate-400 text-slate-600">
+                        Platformalardan birini tanlang — o'quvchi, ota-ona va hamkorlar uchun yaratilgan o'zaro bog'liq qiymat zanjirini ko'ring.
+                    </p>
+                </div>
+
+                <!-- Interactive 3-Node Selector -->
+                <div class="stagger d-3 grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                    <!-- Node 1: PrimeZiyo.uz -->
+                    <button onclick="selectEcosystemNode('primeziyo')" id="node-primeziyo" class="eco-node exec-card p-6 rounded-3xl text-left cursor-pointer border-2 border-cobalt ring-4 ring-cobalt/15 transition-all">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-lg bg-cobalt/20 text-cobalt font-mono text-xs font-bold">01 · TA'LIM MARKAZI</span>
+                            <a href="https://primeziyo.uz/" target="_blank" onclick="event.stopPropagation()" class="text-slate-400 hover:text-cobalt">
+                                <i data-lucide="external-link" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                        <div class="font-display font-extrabold text-2xl mb-1">primeziyo.uz</div>
+                        <p class="text-xs sm:text-sm text-slate-400 dark:text-slate-400 text-slate-600">
+                            Ta'lim, rag'batlantirish, 24/7 nazorat va 100% kafolatli sifatli bilim markazi.
+                        </p>
+                    </button>
+
+                    <!-- Node 2: TimeFast.uz -->
+                    <button onclick="selectEcosystemNode('timefast')" id="node-timefast" class="eco-node exec-card p-6 rounded-3xl text-left cursor-pointer border border-transparent transition-all">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-lg bg-mint/20 text-mint font-mono text-xs font-bold">02 · AQLLI BOSHQARUV</span>
+                            <a href="https://timefast.uz/" target="_blank" onclick="event.stopPropagation()" class="text-slate-400 hover:text-mint">
+                                <i data-lucide="external-link" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                        <div class="font-display font-extrabold text-2xl mb-1">timefast.uz</div>
+                        <p class="text-xs sm:text-sm text-slate-400 dark:text-slate-400 text-slate-600">
+                            24/7 aqlli boshqaruv, keldi-ketdi davomati va ota-onalar Telegram boti nazorati.
+                        </p>
+                    </button>
+
+                    <!-- Node 3: ItJobs.uz -->
+                    <button onclick="selectEcosystemNode('itjobs')" id="node-itjobs" class="eco-node exec-card p-6 rounded-3xl text-left cursor-pointer border border-transparent transition-all">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-lg bg-indigo-500/20 text-indigo-400 font-mono text-xs font-bold">03 · KARYERA & BANDLIK</span>
+                            <a href="https://itjobs.uz/" target="_blank" onclick="event.stopPropagation()" class="text-slate-400 hover:text-indigo-400">
+                                <i data-lucide="external-link" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                        <div class="font-display font-extrabold text-2xl mb-1">itjobs.uz</div>
+                        <p class="text-xs sm:text-sm text-slate-400 dark:text-slate-400 text-slate-600">
+                            Bitiruvchilar bandligi, vakansiyalar kanali va ishga yo'naltirish platformasi.
+                        </p>
+                    </button>
+                </div>
+
+                <!-- Dynamic Detail Panel for Selected Ecosystem Node -->
+                <div id="ecosystemDetailPanel" class="stagger d-4 exec-card p-6 sm:p-7 rounded-3xl border border-cobalt/35">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                        <div class="max-w-2xl">
+                            <div id="ecoBadge" class="font-mono text-xs font-bold uppercase tracking-wider text-cobalt mb-2">
+                                PRIMEZIYO.UZ — EKOTIZIM YADROSI
+                            </div>
+                            <h3 id="ecoTitle" class="font-display font-extrabold text-xl sm:text-2xl mb-2">
+                                Zamonaviy Ta'lim, O'quv Bo'limi va 100% Natija Kafolati
+                            </h3>
+                            <p id="ecoDesc" class="text-xs sm:text-sm text-slate-400 dark:text-slate-300 text-slate-600 leading-relaxed">
+                                G'uzordagi eng ilg'or o'quv markazi sifatida PrimeZiyo o'quvchilarga nafaqat kuchli bilim beradi, balki maxsus O'quv Bo'limi, 24/7 video nazorat va rag'batlantirish tizimi orqali har bir o'quvchining natijasini kafolatlaydi.
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-2.5 shrink-0 min-w-[260px]">
+                            <div class="p-3 rounded-xl bg-slate-900/50 border border-slate-700/50 text-xs">
+                                <span class="text-slate-400 block font-mono text-[10px]">O'QUVCHI UCHUN:</span>
+                                <span id="ecoStudentVal" class="font-semibold text-white">Kafolatlangan bilim & rag'bat</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-900/50 border border-slate-700/50 text-xs">
+                                <span class="text-slate-400 block font-mono text-[10px]">OTA-ONA UCHUN:</span>
+                                <span id="ecoParentVal" class="font-semibold text-mint">100% ishonch & moliyaviy kafolat</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-900/50 border border-slate-700/50 text-xs">
+                                <span class="text-slate-400 block font-mono text-[10px]">FORUM HAMKORLAR UCHUN:</span>
+                                <span id="ecoPartnerVal" class="font-semibold text-cobalt">Shaffof va tizimli ta'lim modeli</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =========================================================
+             SLIDE 7: FORUM XULOSASI & HAMKORLIKKA CHORLOV
+        ========================================================== -->
+        <section id="slide-7" class="keynote-slide" data-title="07. Forum Xulosasi & Hamkorlikka Chorlov">
+            <div class="max-w-6xl w-full mx-auto text-center">
+                
+                <div class="stagger inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-mint/15 border border-mint/30 text-mint font-mono text-xs font-semibold uppercase tracking-wider mb-5">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                    O'quv Markazlar Forumi · Xulosa
+                </div>
+
+                <h2 class="stagger d-1 font-display font-extrabold text-4xl sm:text-5xl md:text-6xl leading-tight mb-4">
+                    PrimeZiyo — <span class="gradient-title">Bilim va tajriba ulashadi</span>
+                </h2>
+
+                <p class="stagger d-2 text-sm sm:text-lg text-slate-400 dark:text-slate-300 text-slate-600 max-w-3xl mx-auto mb-8 leading-relaxed">
+                    Biz G'uzor tumanida ta'lim sifatining yangi standartini yaratdik: <strong>O'quv bo'limi va 24/7 kamera nazorati + TimeFast raqamli tizimi + 100% pulni qaytarish kafolati + ItJobs.uz karyera ekotizimi.</strong>
+                </p>
+
+                <!-- 4 Executive Summary Pillars -->
+                <div class="stagger d-3 grid grid-cols-2 lg:grid-cols-4 gap-3.5 mb-8 text-left">
+                    <div class="exec-card p-4 rounded-2xl">
+                        <div class="font-mono text-xs text-cobalt font-bold mb-1">01 · NAZORAT</div>
+                        <div class="font-display font-bold text-sm sm:text-base">O'quv bo'limi & 24/7 video monitoring</div>
+                    </div>
+                    <div class="exec-card p-4 rounded-2xl">
+                        <div class="font-mono text-xs text-mint font-bold mb-1">02 · TEXNOLOGIYA</div>
+                        <div class="font-display font-bold text-sm sm:text-base">TimeFast & Ota-onalar Telegram boti</div>
+                    </div>
+                    <div class="exec-card p-4 rounded-2xl">
+                        <div class="font-mono text-xs text-amberGold font-bold mb-1">03 · KAFOLAT</div>
+                        <div class="font-display font-bold text-sm sm:text-base">IT dasturlashda 100% natija kafolati</div>
+                    </div>
+                    <div class="exec-card p-4 rounded-2xl">
+                        <div class="font-mono text-xs text-indigo-400 font-bold mb-1">04 · KARYERA</div>
+                        <div class="font-display font-bold text-sm sm:text-base">ItJobs.uz orqali ishga yo'naltirish</div>
+                    </div>
+                </div>
+
+                <!-- Direct Platform Links Cards -->
+                <div class="stagger d-4 grid grid-cols-1 md:grid-cols-3 gap-4 mb-8 text-left">
+                    <a href="https://primeziyo.uz/" target="_blank" rel="noopener" class="exec-card p-5 rounded-2xl border border-cobalt/35 hover:border-cobalt flex items-center justify-between group">
+                        <div>
+                            <div class="font-mono text-[11px] text-cobalt uppercase">Asosiy Veb-sayt</div>
+                            <div class="font-display font-extrabold text-xl group-hover:text-cobalt transition-colors">primeziyo.uz</div>
+                        </div>
+                        <i data-lucide="arrow-up-right" class="w-5 h-5 text-cobalt"></i>
+                    </a>
+
+                    <a href="https://timefast.uz/" target="_blank" rel="noopener" class="exec-card p-5 rounded-2xl border border-mint/35 hover:border-mint flex items-center justify-between group">
+                        <div>
+                            <div class="font-mono text-[11px] text-mint uppercase">Raqamli Nazorat</div>
+                            <div class="font-display font-extrabold text-xl group-hover:text-mint transition-colors">timefast.uz</div>
+                        </div>
+                        <i data-lucide="arrow-up-right" class="w-5 h-5 text-mint"></i>
+                    </a>
+
+                    <a href="https://itjobs.uz/" target="_blank" rel="noopener" class="exec-card p-5 rounded-2xl border border-indigo-500/35 hover:border-indigo-400 flex items-center justify-between group">
+                        <div>
+                            <div class="font-mono text-[11px] text-indigo-400 uppercase">Ish & Vakansiyalar</div>
+                            <div class="font-display font-extrabold text-xl group-hover:text-indigo-400 transition-colors">itjobs.uz</div>
+                        </div>
+                        <i data-lucide="arrow-up-right" class="w-5 h-5 text-indigo-400"></i>
+                    </a>
+                </div>
+
+                <!-- Stage Action Buttons: Q&A Mode + Copy Links + Back to Top -->
+                <div class="stagger d-5 flex flex-wrap items-center justify-center gap-3">
+                    <button onclick="toggleQaModal(true)" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-amberGold to-amber-600 text-slate-950 font-display font-extrabold text-sm sm:text-base shadow-lg shadow-amberGold/25 flex items-center gap-2 cursor-pointer hover:opacity-95 transition-opacity">
+                        <i data-lucide="message-square-question" class="w-5 h-5"></i>
+                        <span>Savol-Javob (Q&A) Rejimini Ochish</span>
+                    </button>
+
+                    <button onclick="copyEcosystemLinks()" class="exec-card px-5 py-3.5 rounded-2xl font-display font-bold text-sm flex items-center gap-2 hover:border-mint/50 cursor-pointer">
+                        <i data-lucide="copy" class="w-4 h-4 text-mint"></i>
+                        <span id="copyBtnText">Platforma havolalarini nusxalash</span>
+                    </button>
+
+                    <button onclick="navigateToSlide(0)" class="exec-card px-5 py-3.5 rounded-2xl font-display font-bold text-sm flex items-center gap-2 hover:border-cobalt/50 cursor-pointer">
+                        <i data-lucide="arrow-up" class="w-4 h-4 text-cobalt"></i>
+                        <span>Boshiga qaytish</span>
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =====================================================================
+         MODAL 1: SLIDE OVERVIEW GRID DRAWER (PRESS 'G')
+    ====================================================================== -->
+    <div id="overviewModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-xl">
+        <div class="exec-card max-w-4xl w-full rounded-3xl p-6 sm:p-8 border border-slate-700/70">
+            <div class="flex items-center justify-between mb-6">
+                <div>
+                    <span class="font-mono text-xs text-cobalt uppercase tracking-wider">Keynote Navigatsiya</span>
+                    <h3 class="font-display font-extrabold text-2xl">Barcha Slaydlar Xaritasi</h3>
+                </div>
+                <button onclick="toggleOverviewModal(false)" class="p-2.5 rounded-xl bg-slate-800/70 hover:bg-slate-700 text-slate-200 cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                <button onclick="jumpFromOverview(0)" class="exec-card p-4 rounded-2xl text-left hover:border-cobalt cursor-pointer">
+                    <div class="font-mono text-xs text-cobalt font-bold mb-1">SLAYD 01</div>
+                    <div class="font-display font-bold text-base">PRIMEZIYO — Kirish</div>
+                    <p class="text-xs text-slate-400 mt-1">G'uzor tumani · 4 ta asosiy ekotizim ustuni</p>
+                </button>
+
+                <button onclick="jumpFromOverview(1)" class="exec-card p-4 rounded-2xl text-left hover:border-cobalt cursor-pointer">
+                    <div class="font-mono text-xs text-amberGold font-bold mb-1">SLAYD 02</div>
+                    <div class="font-display font-bold text-base">Rag'bat & O'quv Bo'limi</div>
+                    <p class="text-xs text-slate-400 mt-1">O'zlashtirish, syllabus va 24/7 kamera nazorati</p>
+                </button>
+
+                <button onclick="jumpFromOverview(2)" class="exec-card p-4 rounded-2xl text-left hover:border-cobalt cursor-pointer">
+                    <div class="font-mono text-xs text-mint font-bold mb-1">SLAYD 03</div>
+                    <div class="font-display font-bold text-base">TimeFast & Ota-ona Boti</div>
+                    <p class="text-xs text-slate-400 mt-1">Jonli Telegram xabarnoma simulyatori</p>
+                </button>
+
+                <button onclick="jumpFromOverview(3)" class="exec-card p-4 rounded-2xl text-left hover:border-cobalt cursor-pointer">
+                    <div class="font-mono text-xs text-amberGold font-bold mb-1">SLAYD 04</div>
+                    <div class="font-display font-bold text-base">IT & 100% Pul Kafolati</div>
+                    <p class="text-xs text-slate-400 mt-1">Zamonaviy kompyuter xonalar va rasmiy kafolat</p>
+                </button>
+
+                <button onclick="jumpFromOverview(4)" class="exec-card p-4 rounded-2xl text-left hover:border-cobalt cursor-pointer">
+                    <div class="font-mono text-xs text-indigo-400 font-bold mb-1">SLAYD 05</div>
+                    <div class="font-display font-bold text-base">ItJobs.uz Karyera</div>
+                    <p class="text-xs text-slate-400 mt-1">Bitiruvchilarni ish takliflariga yo'naltirish</p>
+                </button>
+
+                <button onclick="jumpFromOverview(5)" class="exec-card p-4 rounded-2xl text-left hover:border-cobalt cursor-pointer">
+                    <div class="font-mono text-xs text-cobalt font-bold mb-1">SLAYD 06</div>
+                    <div class="font-display font-bold text-base">Yagona Ekotizim Xaritasi</div>
+                    <p class="text-xs text-slate-400 mt-1">PrimeZiyo + TimeFast + ItJobs.uz sinergiyasi</p>
+                </button>
+
+                <button onclick="jumpFromOverview(6)" class="exec-card p-4 rounded-2xl text-left hover:border-cobalt cursor-pointer sm:col-span-2 lg:col-span-3">
+                    <div class="font-mono text-xs text-mint font-bold mb-1">SLAYD 07</div>
+                    <div class="font-display font-bold text-base">Forum Xulosasi & Hamkorlik</div>
+                    <p class="text-xs text-slate-400 mt-1">Yakuniy xulosa, barcha havolalar va Q&A rejimi</p>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL 2: LIVE STAGE Q&A OVERLAY (PRESS 'Q')
+    ====================================================================== -->
+    <div id="qaModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/85 backdrop-blur-xl">
+        <div class="exec-card max-w-3xl w-full rounded-3xl p-8 sm:p-12 border-2 border-amberGold/40 text-center relative">
+            <button onclick="toggleQaModal(false)" class="absolute top-5 right-5 p-2.5 rounded-xl bg-slate-800/70 hover:bg-slate-700 text-slate-200 cursor-pointer">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amberGold/15 border border-amberGold/30 text-amberGold font-mono text-xs font-bold uppercase tracking-widest mb-5">
+                <span class="w-2 h-2 rounded-full bg-amberGold animate-ping"></span>
+                O'quv Markazlar Forumi · Jonli Muloqot
+            </div>
+
+            <h2 class="font-display font-extrabold text-4xl sm:text-6xl mb-4">
+                Savol & <span class="gradient-title">Javoblar</span>
+            </h2>
+
+            <p class="text-base sm:text-lg text-slate-300 max-w-xl mx-auto mb-8 leading-relaxed">
+                PrimeZiyo O'quv Markazi faoliyati, <strong>TimeFast</strong> nazorat tizimi, <strong>100% bilim kafolati</strong> yoki <strong>ItJobs.uz</strong> hamkorligi bo'yicha savollaringizga mamnuniyat bilan javob beramiz!
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8 text-left">
+                <a href="https://primeziyo.uz/" target="_blank" class="p-4 rounded-2xl bg-slate-900/70 border border-slate-700/70 hover:border-cobalt transition-colors">
+                    <div class="font-mono text-[10px] text-cobalt">MARKAZ SAYTI</div>
+                    <div class="font-display font-bold text-base text-white">primeziyo.uz</div>
+                </a>
+                <a href="https://timefast.uz/" target="_blank" class="p-4 rounded-2xl bg-slate-900/70 border border-slate-700/70 hover:border-mint transition-colors">
+                    <div class="font-mono text-[10px] text-mint">NAZORAT TIZIMI</div>
+                    <div class="font-display font-bold text-base text-white">timefast.uz</div>
+                </a>
+                <a href="https://itjobs.uz/" target="_blank" class="p-4 rounded-2xl bg-slate-900/70 border border-slate-700/70 hover:border-indigo-400 transition-colors">
+                    <div class="font-mono text-[10px] text-indigo-400">KARYERA PORTALI</div>
+                    <div class="font-display font-bold text-base text-white">itjobs.uz</div>
+                </a>
+            </div>
+
+            <button onclick="toggleQaModal(false)" class="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-display font-bold text-sm cursor-pointer">
+                Taqdimotga qaytish (Esc)
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        const deck = document.getElementById('keynoteDeck');
+        const slides = Array.from(document.querySelectorAll('.keynote-slide'));
+        const railDots = Array.from(document.querySelectorAll('.rail-dot'));
+        const topProgress = document.getElementById('topProgress');
+        const hudCurrentNum = document.getElementById('hudCurrentNum');
+        const hudSlideTitle = document.getElementById('hudSlideTitle');
+        const btnPrev = document.getElementById('btnPrev');
+        const btnNext = document.getElementById('btnNext');
+
+        let activeIndex = 0;
+
+        // Navigate smoothly to slide index
+        function navigateToSlide(idx) {
+            if (idx < 0 || idx >= slides.length) return;
+            activeIndex = idx;
+            slides[idx].scrollIntoView({ behavior: 'smooth' });
+            syncSlideHUD(idx);
+        }
+
+        function nextSlide() {
+            if (activeIndex < slides.length - 1) navigateToSlide(activeIndex + 1);
+        }
+
+        function prevSlide() {
+            if (activeIndex > 0) navigateToSlide(activeIndex - 1);
+        }
+
+        // Sync Top HUD, Progress Bar, Side Rail & Entrance Classes
+        function syncSlideHUD(idx) {
+            activeIndex = idx;
+            slides.forEach((s, i) => {
+                if (i === idx) s.classList.add('is-visible');
+            });
+
+            hudCurrentNum.textContent = String(idx + 1).padStart(2, '0');
+            const title = slides[idx].getAttribute('data-title');
+            if (title) hudSlideTitle.textContent = title;
+
+            const pct = ((idx + 1) / slides.length) * 100;
+            topProgress.style.width = `${pct}%`;
+
+            railDots.forEach((dot, i) => {
+                const ind = dot.querySelector('.rail-indicator');
+                if (i === idx) {
+                    ind.classList.remove('bg-slate-500/40');
+                    ind.classList.add('bg-cobalt', 'scale-125', 'ring-4', 'ring-cobalt/25');
+                } else {
+                    ind.classList.add('bg-slate-500/40');
+                    ind.classList.remove('bg-cobalt', 'scale-125', 'ring-4', 'ring-cobalt/25');
+                }
+            });
+
+            btnPrev.disabled = idx === 0;
+            btnNext.disabled = idx === slides.length - 1;
+        }
+
+        // IntersectionObserver for Scroll & Swipe Detection
+        const slideObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const idx = slides.indexOf(entry.target);
+                    if (idx !== -1) syncSlideHUD(idx);
+                }
+            });
+        }, { root: deck, threshold: 0.55 });
+
+        slides.forEach(s => slideObserver.observe(s));
+
+        // Mouse-Reactive Spotlight Glow on Executive Cards
+        document.addEventListener('mousemove', (e) => {
+            document.querySelectorAll('.exec-card').forEach(card => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+
+        // Keyboard Shortcuts for Live Stage Presenting
+        window.addEventListener('keydown', (e) => {
+            const overviewOpen = !document.getElementById('overviewModal').classList.contains('hidden');
+            const qaOpen = !document.getElementById('qaModal').classList.contains('hidden');
+
+            if (e.key === 'Escape') {
+                if (overviewOpen) toggleOverviewModal(false);
+                if (qaOpen) toggleQaModal(false);
+                return;
+            }
+
+            if (overviewOpen || qaOpen) return;
+
+            if (['ArrowDown', 'ArrowRight', 'PageDown', ' '].includes(e.key)) {
+                e.preventDefault();
+                nextSlide();
+            } else if (['ArrowUp', 'ArrowLeft', 'PageUp'].includes(e.key)) {
+                e.preventDefault();
+                prevSlide();
+            } else if (e.key === 'Home') {
+                e.preventDefault();
+                navigateToSlide(0);
+            } else if (e.key === 'End') {
+                e.preventDefault();
+                navigateToSlide(slides.length - 1);
+            } else if (e.key.toLowerCase() === 'g') {
+                e.preventDefault();
+                toggleOverviewModal(true);
+            } else if (e.key.toLowerCase() === 'q') {
+                e.preventDefault();
+                toggleQaModal(true);
+            } else if (e.key.toLowerCase() === 't') {
+                e.preventDefault();
+                toggleProjectorTheme();
+            } else if (e.key.toLowerCase() === 'f') {
+                e.preventDefault();
+                toggleFullScreen();
+            }
+        });
+
+        // Daylight / Dark Projector Theme Switcher
+        function toggleProjectorTheme() {
+            const html = document.documentElement;
+            html.classList.toggle('dark');
+            const isDark = html.classList.contains('dark');
+            document.getElementById('iconSun').classList.toggle('hidden', isDark);
+            document.getElementById('iconMoon').classList.toggle('hidden', !isDark);
+        }
+
+        // Fullscreen Toggle
+        function toggleFullScreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(() => {});
+            } else if (document.exitFullscreen) {
+                document.exitFullscreen();
+            }
+        }
+
+        // Overview Modal Controls
+        function toggleOverviewModal(show) {
+            const modal = document.getElementById('overviewModal');
+            if (show) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } else {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function jumpFromOverview(idx) {
+            toggleOverviewModal(false);
+            navigateToSlide(idx);
+        }
+
+        // Q&A Modal Controls
+        function toggleQaModal(show) {
+            const modal = document.getElementById('qaModal');
+            if (show) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            } else {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        // Slide 3: Interactive TimeFast Telegram Bot Simulator
+        function triggerBotEvent(type) {
+            const feed = document.getElementById('telegramFeed');
+            const now = new Date();
+            const timestamp = now.toTimeString().split(' ')[0];
+
+            const templates = {
+                entry: {
+                    header: '🟢 MARKAZGA KELDI',
+                    color: 'text-mint',
+                    border: 'border-mint/45',
+                    body: `Hurmatli ota-ona! Farzandingiz <strong class="text-white">Karimov Sardorbek</strong> soat <strong class="text-mint">${timestamp}</strong> da PrimeZiyo o'quv markaziga keldi.`,
+                    footerLeft: 'TimeFast Auto-Check',
+                    footerRight: '✓ Ota-onaga yuborildi'
+                },
+                lesson: {
+                    header: '📘 DARSGA KIRISH & DAVOMAT',
+                    color: 'text-cobalt',
+                    border: 'border-cobalt/45',
+                    body: `O'quvchi darsga kirdi. Davomat: <strong class="text-mint">Keldi</strong>.<br>O'quv dasturi: <span class="text-sky-300">IT Dasturlash — Amaliy mashg'ulot</span>.`,
+                    footerLeft: 'O\'quv bo\'limi nazorati',
+                    footerRight: '✓ Qayd etildi'
+                },
+                exit: {
+                    header: '🏁 MARKAZDAN CHIQDI',
+                    color: 'text-amberGold',
+                    border: 'border-amberGold/45',
+                    body: `Farzandingiz <strong class="text-white">Karimov Sardorbek</strong> darsni yakunlab, soat <strong class="text-amberGold">${timestamp}</strong> da markazdan chiqdi.`,
+                    footerLeft: 'Xavfsiz chiqish nazorati',
+                    footerRight: '✓ Tasdiqlandi'
+                }
+            };
+
+            const item = templates[type];
+            const msgEl = document.createElement('div');
+            msgEl.className = `bg-[#151F32] border ${item.border} rounded-2xl rounded-tl-sm p-3 text-[11px] text-slate-200 shadow-lg transition-all duration-300`;
+            msgEl.innerHTML = `
+                <div class="flex items-center justify-between font-mono text-[10px] ${item.color} font-bold mb-1">
+                    <span>${item.header}</span>
+                    <span class="text-slate-400">${timestamp}</span>
+                </div>
+                <p class="leading-relaxed">${item.body}</p>
+                <div class="mt-1.5 pt-1.5 border-t border-slate-700/50 font-mono text-[10px] text-slate-400 flex justify-between">
+                    <span>${item.footerLeft}</span>
+                    <span class="${item.color}">${item.footerRight}</span>
+                </div>
+            `;
+            feed.appendChild(msgEl);
+            feed.scrollTop = feed.scrollHeight;
+        }
+
+        function resetBotChat() {
+            const feed = document.getElementById('telegramFeed');
+            feed.innerHTML = `
+                <div class="bg-[#151F32] border border-slate-700/60 rounded-2xl rounded-tl-sm p-3 text-[11px] text-slate-200 shadow">
+                    <div class="flex items-center justify-between font-mono text-[10px] text-mint font-bold mb-1">
+                        <span>🟢 TIZIM TAYYOR</span>
+                        <span class="text-slate-400">Live</span>
+                    </div>
+                    <p class="leading-relaxed">
+                        Yuqoridagi tugmalardan birini bosing — ota-onaga real vaqtda boradigan xabarnomani ko'ring.
+                    </p>
+                </div>
+            `;
+        }
+
+        // Slide 6: Interactive 3-Platform Ecosystem Architecture Selector
+        const ecosystemData = {
+            primeziyo: {
+                badge: 'PRIMEZIYO.UZ — EKOTIZIM YADROSI',
+                badgeColor: 'text-cobalt',
+                borderClass: 'border-cobalt',
+                ringClass: 'ring-cobalt/15',
+                title: 'Zamonaviy Ta\'lim, O\'quv Bo\'limi va 100% Natija Kafolati',
+                desc: 'G\'uzordagi eng ilg\'or o\'quv markazi sifatida PrimeZiyo o\'quvchilarga nafaqat kuchli bilim beradi, balki maxsus O\'quv Bo\'limi, 24/7 video nazorat va rag\'batlantirish tizimi orqali har bir o\'quvchining natijasini kafolatlaydi.',
+                student: 'Kafolatlangan bilim & rag\'bat',
+                parent: '100% ishonch & moliyaviy kafolat',
+                partner: 'Shaffof va tizimli ta\'lim modeli'
+            },
+            timefast: {
+                badge: 'TIMEFAST.UZ — RAQAMLI BOSHQARUV VA NAZORAT',
+                badgeColor: 'text-mint',
+                borderClass: 'border-mint',
+                ringClass: 'ring-mint/15',
+                title: 'To\'liq Keldi-Ketdi, Dars Rejalari va Ota-onalar Telegram Boti',
+                desc: 'TimeFast dasturi orqali markazdagi barcha jarayonlar raqamlashtirilgan: o\'quvchilarning keldi-ketdisi, o\'qituvchilarning dars rejalari, davomat va ota-onalar botiga real vaqt rejimida xabarnomalar uzatiladi.',
+                student: 'Aniq intizom va shaxsiy rivojlanish',
+                parent: 'Farzandining har bir qadamidan xabardorlik',
+                partner: 'Avtomatlashtirilgan zamonaviy ERP'
+            },
+            itjobs: {
+                badge: 'ITJOBS.UZ — KARYERA VA ISHGA YO\'NALTIRISH',
+                badgeColor: 'text-indigo-400',
+                borderClass: 'border-indigo-500',
+                ringClass: 'ring-indigo-500/15',
+                title: 'Bitiruvchilar Bilan Doimiy Aloqa va Vakansiyalar Portali',
+                desc: 'Kursni bitirgan o\'quvchilar ItJobs bo\'limi nazoratida bo\'ladi. Ularning bilim darajasiga qarab itjobs.uz sayti va maxsus kanal orqali real ish takliflari hamda vakansiyalar yo\'naltirib boriladi.',
+                student: 'Bilim darajasiga mos tayyor ish takliflari',
+                parent: 'Farzandining kelajakdagi bandligi kafolati',
+                partner: 'Malakali IT kadrlar yetkazib berish'
+            }
+        };
+
+        function selectEcosystemNode(key) {
+            const data = ecosystemData[key];
+            if (!data) return;
+
+            // Reset all node cards
+            ['primeziyo', 'timefast', 'itjobs'].forEach(k => {
+                const el = document.getElementById(`node-${k}`);
+                el.classList.remove('border-2', 'border-cobalt', 'border-mint', 'border-indigo-500', 'ring-4', 'ring-cobalt/15', 'ring-mint/15', 'ring-indigo-500/15');
+                el.classList.add('border', 'border-transparent');
+            });
+
+            // Highlight selected node
+            const activeEl = document.getElementById(`node-${key}`);
+            activeEl.classList.remove('border', 'border-transparent');
+            activeEl.classList.add('border-2', data.borderClass, 'ring-4', data.ringClass);
+
+            // Update Detail Panel
+            const badgeEl = document.getElementById('ecoBadge');
+            badgeEl.textContent = data.badge;
+            badgeEl.className = `font-mono text-xs font-bold uppercase tracking-wider mb-2 ${data.badgeColor}`;
+
+            document.getElementById('ecoTitle').textContent = data.title;
+            document.getElementById('ecoDesc').textContent = data.desc;
+            document.getElementById('ecoStudentVal').textContent = data.student;
+            document.getElementById('ecoParentVal').textContent = data.parent;
+            document.getElementById('ecoPartnerVal').textContent = data.partner;
+        }
+
+        // Copy Ecosystem Links using document.execCommand('copy')
+        function copyEcosystemLinks() {
+            const text = "PrimeZiyo O'quv Markazi (G'uzor) — Bilim va tajriba ulashadi!\n• Asosiy sayt: https://primeziyo.uz/\n• Raqamli nazorat (TimeFast): https://timefast.uz/\n• Karyera va vakansiyalar (ItJobs): https://itjobs.uz/";
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                const btnText = document.getElementById('copyBtnText');
+                btnText.textContent = 'Havolalar nusxalandi ✓';
+                setTimeout(() => {
+                    btnText.textContent = 'Platforma havolalarini nusxalash';
+                }, 2500);
+            } catch (err) {}
+            document.body.removeChild(textarea);
+        }
+
+        // Initial Sync on Window Load
+        window.onload = function() {
+            syncSlideHUD(0);
+        };
+    </script>
+   <script>
+    // AUTO / TO'XTATISH
+    (function () {
+        const INTERVAL = 8000; // har bir slayd 8 soniya turadi
+        let timer = null;
+
+        const btn = document.createElement('button');
+        btn.className = 'exec-card px-3.5 py-2 rounded-xl text-xs font-bold text-mint cursor-pointer';
+        btn.title = "Avtomatik ko'rsatish (P)";
+        btn.textContent = '▶ Auto';
+
+        // To'liq ekran tugmasidan oldin qo'yamiz
+        document.querySelector('button[onclick="toggleFullScreen()"]').before(btn);
+
+        function start() {
+            timer = setInterval(() => {
+                navigateToSlide((activeIndex + 1) % slides.length);
+            }, INTERVAL);
+            btn.textContent = "❚❚ To'xtatish";
+        }
+
+        function stop() {
+            clearInterval(timer);
+            timer = null;
+            btn.textContent = '▶ Auto';
+        }
+
+        const toggle = () => (timer ? stop() : start());
+
+        btn.addEventListener('click', () => {
+            toggle();
+            btn.blur();
+        });
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key.toLowerCase() === 'p') toggle();
+        });
+    })();
+</script>
+<script>
+    // YANGI ALIFBO: o‘→ö, g‘→ğ, sh→ş, ch→ç (faqat ekrandagi so‘zlar)
+    (function () {
+        const A = "['‘’ʻʼ`]"; // apostrofning barcha ko‘rinishlari
+        const rules = [
+            [new RegExp('O' + A, 'g'), 'Ö'], [new RegExp('o' + A, 'g'), 'ö'],
+            [new RegExp('G' + A, 'g'), 'Ğ'], [new RegExp('g' + A, 'g'), 'ğ'],
+            [/S[hH]/g, 'Ş'], [/sh/g, 'ş'],
+            [/C[hH]/g, 'Ç'], [/ch/g, 'ç']
+        ];
+        const convert = (s) => rules.reduce((t, [from, to]) => t.replace(from, to), s);
+
+        function walk(node) {
+            if (node.nodeType === 3) {
+                const next = convert(node.nodeValue);
+                if (next !== node.nodeValue) node.nodeValue = next;
+            } else if (node.nodeType === 1 && !['SCRIPT', 'STYLE'].includes(node.tagName)) {
+                if (node.title) {
+                    const next = convert(node.title);
+                    if (next !== node.title) node.title = next;
+                }
+                node.childNodes.forEach(walk);
+            }
+        }
+
+        walk(document.body);
+        document.title = convert(document.title);
+
+        // Keyin paydo bo‘ladigan matnlar ham (bot xabarlari, slayd nomi, tugmalar)
+        new MutationObserver((list) => {
+            list.forEach((m) => {
+                if (m.type === 'characterData') walk(m.target);
+                else m.addedNodes.forEach(walk);
+            });
+        }).observe(document.body, { childList: true, subtree: true, characterData: true });
+    })();
+</script>
 </body>
 </html>
